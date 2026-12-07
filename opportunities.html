@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opportunities to Orienteer | Florida Orienteering</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Leaflet map library (free, no API key) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-header">
+      <div class="container">
+        <h1>Opportunities to Orienteer</h1>
+        <p>Live events, permanent courses and ROYO courses across Florida.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Live events</h2>
+
+        <div class="filters">
+          <label for="series-filter">Show:</label>
+          <select id="series-filter">
+            <option value="all">All series</option>
+          </select>
+        </div>
+
+        <div class="view-tabs" role="tablist" aria-label="Event views">
+          <button role="tab" data-view="list" aria-selected="true" aria-controls="view-list">List</button>
+          <button role="tab" data-view="calendar" aria-selected="false" aria-controls="view-calendar">Calendar</button>
+          <button role="tab" data-view="map" aria-selected="false" aria-controls="view-map">Map</button>
+        </div>
+
+        <div id="view-list" role="tabpanel">
+          <p id="event-results-status" class="muted" role="status" aria-live="polite" aria-atomic="true"></p>
+           <div class="grid" id="event-list"></div>
+        </div>
+
+        <div id="view-calendar" role="tabpanel" hidden>
+          <div class="calendar-header">
+            <button class="btn btn--outline" id="cal-prev" aria-label="Previous month">‹ Prev<span class="visually-hidden"> month</span></button>
+            <h3 id="cal-title" aria-live="polite"></h3>
+            <button class="btn btn--outline" id="cal-next" aria-label="Next month">Next<span class="visually-hidden"> month</span> ›</button>
+          </div>
+          <div class="calendar-grid" id="cal-grid" aria-hidden="true"></div>
+          <div class="calendar-month-list" id="cal-list"></div>
+        </div>
+
+        <div id="view-map" role="tabpanel" hidden>
+          <div id="event-map" aria-label="Map of event locations in Florida"></div>
+          <p class="map-note">
+            <label><input type="checkbox" id="show-anytime" checked> Show anytime courses</label>
+            · Blue pins: live events · White circles: anytime courses.
+            Pins show approximate locations. Open an event for the exact staging location.</p>
+          <p class="map-note" id="map-missing"></p>
+        </div>
+
+        <p class="muted" style="margin-top:1.5rem">
+          <span class="badge badge--FLO">FLO</span> Florida Orienteering event
+          <span class="badge badge--SOAR" style="margin-left:1rem">SOAR</span> Suncoast Orienteering event
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="anytime">
+      <div class="container">
+        <h2>Anytime courses</h2>
+        <p>Can't make an event? Do a course on your own schedule, any time the park is open, using the free <strong>MapRun</strong> app. MapRun times you and posts your result, so these courses have their own rankings.</p>
+
+        <div class="grid" style="margin-bottom:2rem">
+          <article class="card">
+            <h3>How it works</h3>
+            <ol>
+              <li>Install MapRun and enter your details.</li>
+              <li>Print the map for your course.</li>
+              <li>Use the what3words link to find the start.</li>
+              <li>In MapRun: <strong>Select Event → Folders → USA → Florida → Central Florida → park name</strong>, then pick your course and tap <strong>Go to Start</strong>.</li>
+              <li>Visit the controls in order. Your result uploads when you finish.</li>
+            </ol>
+          </article>
+          <article class="card">
+            <h3>Good to know</h3>
+            <ul>
+              <li>Some parks charge their own entrance fee.</li>
+              <li>Permanent course markers carry the FLO logo. Don't scan QR codes without it, and report damaged markers to park staff or FLO.</li>
+              <li>Finished a course? <a href="https://floridaorienteering.org/certificate.htm">Request a certificate of completion</a> (useful for Scouting requirements).</li>
+              <li><a href="https://floridaorienteering.org/PermanentCourses/O-Map_Legend_1.pdf">Map legend (PDF)</a></li>
+            </ul>
+          </article>
+        </div>
+
+        <h3 id="permanent">Permanent courses</h3>
+        <p>Marked courses with QR/NFC tags on posts in the park. Scan the tags with MapRun as you go.</p>
+        <div class="grid" id="permanent-list" style="margin-bottom:2rem"></div>
+
+        <h3 id="royo">ROYO courses (Run On Your Own)</h3>
+        <p>No markers in the woods. MapRun uses your phone's GPS and beeps when you reach each control.
+          Suggested donation: <strong>$7 per team for members, $9 for non-members</strong>, paid by Zelle to
+          <a href="mailto:treasurer@floridaorienteering.org">treasurer@floridaorienteering.org</a> (honor system).</p>
+        <div class="table-wrap">
+          <table class="info-table">
+            <caption class="visually-hidden">ROYO courses and start locations</caption>
+            <thead><tr><th scope="col">Course</th><th scope="col">City</th><th scope="col">Start (what3words)</th></tr></thead>
+            <tbody id="royo-list"></tbody>
+          </table>
+        </div>
+        <p style="margin-top:1rem"><a class="royo-page-link" href="#">Printable ROYO maps and results</a></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Partner clubs</h2>
+        <ul class="link-list">
+          <li><a href="https://floridaorienteering.org/suncoast.htm">Suncoast Orienteering (SOAR)</a>: co-hosts many Florida events</li>
+          <li><a href="https://floridaorienteering.org/directions/index.htm">Directions to regular venues</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/events-data.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/opportunities.js"></script>
+</body>
+</html>

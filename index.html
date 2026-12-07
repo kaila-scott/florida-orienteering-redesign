@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Florida Orienteering | Map &amp; Compass Navigation</title>
+  <meta name="description" content="Florida Orienteering (FLO) — map and compass navigation events, courses and results across Florida since 1991.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <h1>Find your way outdoors.</h1>
+        <p>Florida Orienteering hosts map and compass navigation events in parks across the state. Beginners, families, JROTC teams and competitive runners are all welcome.</p>
+        <div class="btn-row">
+          <a class="btn btn--light" href="opportunities.html">See upcoming events</a>
+          <a class="btn btn--outline" style="color:#fff;border-color:#fff" href="learn.html">New to orienteering?</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Next events</h2>
+        <div class="grid" id="next-events"></div>
+        <p style="margin-top:1rem"><a class="btn btn--outline" href="opportunities.html">View all events, calendar &amp; map</a></p>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <h2>Ways to orienteer</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Live events</h3>
+            <p>Timed courses at parks around Florida, from beginner to advanced.</p>
+            <a class="btn btn--outline" href="opportunities.html">Event schedule</a>
+          </article>
+          <article class="card">
+            <h3>Permanent courses</h3>
+            <p>Fixed courses you can do any time with the MapRun app.</p>
+            <a class="btn btn--outline" href="opportunities.html#permanent">Permanent courses</a>
+          </article>
+          <article class="card">
+            <h3>ROYO courses</h3>
+            <p>Run On Your Own: GPS courses you can do any time with MapRun.</p>
+            <a class="btn btn--outline" href="opportunities.html#royo">ROYO courses</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid">
+          <article class="card">
+            <h3>Results &amp; rankings</h3>
+            <p>Event results, JROTC rankings and public individual rankings.</p>
+            <a class="btn btn--outline" href="results.html">View results</a>
+          </article>
+          <article class="card">
+            <h3>JROTC</h3>
+            <p>Registration, school and individual rankings for JROTC teams.</p>
+            <a class="btn btn--outline" href="results.html#jrotc">JROTC information</a>
+          </article>
+          <article class="card">
+            <h3>Become a member</h3>
+            <p>Support the club and get member benefits.</p>
+            <a class="btn btn--outline" href="about.html#membership">Membership</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/events-data.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+    upcomingEvents().then(list => {
+      document.getElementById("next-events").innerHTML =
+        list.slice(0, 3).map(eventCard).join("") ||
+        '<p class="muted">New events coming soon.</p>';
+    });
+  </script>
+</body>
+</html>
